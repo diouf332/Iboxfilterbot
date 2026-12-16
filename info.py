@@ -71,25 +71,8 @@ COLLECTION_NAME = environ.get('COLLECTION_NAME', 'vjcollection')
 # New data moves on to the next database once the current one has used this many MB (MongoDB free tier = 512 MB).
 DB_LIMIT_MB = float(environ.get('DB_LIMIT_MB', '450'))
 
-# Premium (paid plans) and Referral (free premium for inviting users) work separately
-PREMIUM_MODE = _flag('PREMIUM_MODE', False)
-REFERRAL_MODE = _flag('REFERRAL_MODE', False)
 
-REFERRAL_COUNT = int(environ.get('REFERRAL_COUNT', '20'))  # invites needed for the reward
-REFERRAL_PREMIUM_TIME = environ.get('REFERRAL_PREMIUM_TIME', '1month')  # reward: 1day, 1month ...
-PAYMENT_QR = environ.get('PAYMENT_QR', 'https://graph.org/file/ce1723991756e48c35aa1.jpg') # payment code picture url.
-PAYMENT_TEXT = environ.get('PAYMENT_TEXT', """<b>💎 PREMIUM PLANS</b>
 
-<blockquote>🗓 1 week — ₹30
-🗓 1 month — ₹50
-🗓 3 months — ₹120
-🗓 6 months — ₹220</blockquote>
-<b>✨ You get</b>
-<blockquote>✅ No verification
-✅ No shortlinks or ads
-✅ Files delivered directly</blockquote>
-💳 UPI: <code>your-upi@bank</code>
-📸 Pay, then send the screenshot to the admin.""")
 
 
 # Clone Information : If Clone Mode Is True Then Bot Clone Other Bots.
@@ -99,8 +82,8 @@ PUBLIC_FILE_CHANNEL = environ.get('PUBLIC_FILE_CHANNEL', '') # Public Channel Us
 
 # Links
 FILE_PREFIX = environ.get('FILE_PREFIX', '')
-GROUP_LINK = environ.get('GROUP_LINK', 'https://t.me/vj_bot_disscussion')
-UPDATES_CHANNEL_LINK = environ.get('UPDATES_CHANNEL_LINK', 'https://t.me/vj_bots')
+GROUP_LINK = environ.get('GROUP_LINK', '')
+UPDATES_CHANNEL_LINK = environ.get('UPDATES_CHANNEL_LINK', '')
 SUPPORT_CHAT = environ.get('SUPPORT_CHAT', 'vj_bot_disscussion') # Support Chat Link Without https:// or @
 OWNER_LINK = environ.get('OWNER_LINK', 'https://t.me/kingvj01')
 
