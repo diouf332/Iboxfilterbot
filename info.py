@@ -20,7 +20,7 @@ if _missing:
     raise SystemExit("Missing required values: " + ", ".join(_missing) + ". Fill them in config.py or set them as environment variables.")
 
 
-def _flag(name, default=False):
+def _flag(name, default=false):
     """'True', 'true', '1', 'yes' -> True.  'False', '0', '' -> False  (a plain bool() treats the text "False" as True)."""
     return str(environ.get(name, default)).strip().lower() in ('1', 'true', 'yes', 'on', 'y')
 
@@ -28,10 +28,10 @@ def _flag(name, default=False):
 id_pattern = re.compile(r'^.\d+$')
 
 # Bot information
-SESSION = environ.get('SESSION', 'TechVJBot')
-API_ID = int(environ.get('API_ID', ''))
-API_HASH = environ.get('API_HASH', '')
-BOT_TOKEN = environ.get('BOT_TOKEN', "")
+SESSION = environ.get('SESSION', 'iBOXTV')
+API_ID = int(environ.get('API_ID', '26536761'))
+API_HASH = environ.get('API_HASH', '967fdfce95b98e750e4be45ce91e7c96')
+BOT_TOKEN = environ.get('BOT_TOKEN', "7790816235")
 
 
 # This Pictures Is For Start Message Picture, You Can Add Multiple By Giving One Space Between Each.
@@ -39,7 +39,7 @@ START_PICTURES = (environ.get('START_PICTURES', 'https://i.ibb.co/dJ0gpJf1/photo
 
 
 # Admins & Users
-ADMINS = [int(admin) if id_pattern.search(admin) else admin for admin in environ.get('ADMINS', '').split()] # For Multiple Id Use One Space Between Each.
+ADMINS = [int(admin) if id_pattern.search(admin) else admin for admin in environ.get('ADMINS', '1769754828').split()] # For Multiple Id Use One Space Between Each.
 # The owner can use /panel. Empty = the first admin.
 OWNER_ID = int(environ.get('OWNER_ID') or ADMINS[0])
 if OWNER_ID not in ADMINS:
@@ -48,25 +48,25 @@ auth_users = [int(user) if id_pattern.search(user) else user for user in environ
 AUTH_USERS = (auth_users + ADMINS) if auth_users else []
 
 # This Channel Is For When User Start Your Bot Then Bot Send That User Name And Id In This Log Channel, Same For Group Also.
-LOG_CHANNEL = int(environ.get('LOG_CHANNEL', ''))
+LOG_CHANNEL = int(environ.get('LOG_CHANNEL', '-1001964418536'))
 
 # This Is File Channel Where You Upload Your File Then Bot Automatically Save It In Database 
 FILE_CHANNELS = [int(ch) if id_pattern.search(ch) else ch for ch in environ.get('FILE_CHANNELS', '').split()]  # For Multiple Id Use One Space Between Each.
 
 # This Is Your Bot Support Group Id , Here Bot Will Not Give File Because This Is Support Group.
-support_chat_id = environ.get('SUPPORT_CHAT_ID', '')
+support_chat_id = environ.get('SUPPORT_CHAT_ID', -1001886600747'')
 SUPPORT_CHAT_ID = int(support_chat_id) if support_chat_id and id_pattern.search(support_chat_id) else None
 
 # This Channel Is For /batch command file store.
-FILE_STORE_CHANNEL = [int(ch) for ch in (environ.get('FILE_STORE_CHANNEL', '')).split()]  # For Multiple Id Use One Space Between Each.
+FILE_STORE_CHANNEL = [int(ch) for ch in (environ.get('FILE_STORE_CHANNEL', '-1002779604776')).split()]  # For Multiple Id Use One Space Between Each.
 
 # This Channel Is For Delete Index File, Forward Your File In This Channel Which You Want To Delete Then Bot Automatically Delete That File From Database.
 DELETE_CHANNELS = [int(dch) if id_pattern.search(dch) else dch for dch in environ.get('DELETE_CHANNELS', '0').split()]  # For Multiple Id Use One Space Between Each.
 
 
 # MongoDB information
-DATABASE_NAME = environ.get('DATABASE_NAME', "techvjclonefilterbot")
-COLLECTION_NAME = environ.get('COLLECTION_NAME', 'vjcollection')
+DATABASE_NAME = environ.get('DATABASE_NAME', "diouf")
+COLLECTION_NAME = environ.get('COLLECTION_NAME', 'FILES')
 
 # New data moves on to the next database once the current one has used this many MB (MongoDB free tier = 512 MB).
 DB_LIMIT_MB = float(environ.get('DB_LIMIT_MB', '450'))
@@ -84,8 +84,8 @@ PUBLIC_FILE_CHANNEL = environ.get('PUBLIC_FILE_CHANNEL', '') # Public Channel Us
 FILE_PREFIX = environ.get('FILE_PREFIX', '')
 GROUP_LINK = environ.get('GROUP_LINK', '')
 UPDATES_CHANNEL_LINK = environ.get('UPDATES_CHANNEL_LINK', '')
-SUPPORT_CHAT = environ.get('SUPPORT_CHAT', 'vj_bot_disscussion') # Support Chat Link Without https:// or @
-OWNER_LINK = environ.get('OWNER_LINK', 'https://t.me/kingvj01')
+SUPPORT_CHAT = environ.get('SUPPORT_CHAT', '') # Support Chat Link Without https:// or @
+OWNER_LINK = environ.get('OWNER_LINK', '')
 
 # True Or False
 AI_SPELL_CHECK = _flag('AI_SPELL_CHECK', False)
@@ -144,7 +144,7 @@ MAX_LIST_ITEMS = environ.get("MAX_LIST_ITEMS", None)
 
 # Choose Option Settings 
 LANGUAGES = ["malayalam", "mal", "tamil", "tam" ,"english", "eng", "hindi", "hin", "telugu", "tel", "kannada", "kan"]
-SEASONS = ["season 1", "season 2", "season 3", "season 4", "season 5", "season 6", "season 7", "season 8", "season 9", "season 10"]
+SEASONS = ["season 1", "season 2", "season 3", "season 4", "season 5", "season 6", "season 7", "season 8", "season 9", "season 10","season 11"]
 EPISODES = ["E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09", "E10", "E11", "E12", "E13", "E14", "E15", "E16", "E17", "E18", "E19", "E20", "E21", "E22", "E23", "E24", "E25", "E26", "E27", "E28", "E29", "E30", "E31", "E32", "E33", "E34", "E35", "E36", "E37", "E38", "E39", "E40"]
 QUALITIES = ["360p", "480p", "720p", "1080p", "1440p", "2160p"]
 
@@ -175,7 +175,7 @@ if STREAM_URL:
 
 
 # Rename Info : If True Then Bot Rename File Else Not
-RENAME_MODE = _flag('RENAME_MODE', False) # Set True or False
+RENAME_MODE = _flag('RENAME_MODE', False) # Set True or false
 
 
 # Auto Approve Info : If True Then Bot Approve New Upcoming Join Request Else Not
