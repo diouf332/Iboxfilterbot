@@ -9,7 +9,7 @@
 class script(object):
     START_TXT = """<b>✨ Welcome, {}!</b>
 
-I'm <b>VJ Filter Bot</b>, your fast movie &amp; series finder 🎬
+I'm <b>iBOXTV Filter Bot</b>, your fast movie &amp; series finder 🎬
 
 <blockquote>🔎 Type any title and I find it instantly
 📂 Millions of files, always ready
