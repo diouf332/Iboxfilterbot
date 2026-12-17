@@ -28,7 +28,7 @@ def _flag(name, default=false):
 id_pattern = re.compile(r'^.\d+$')
 
 # Bot information
-SESSION = environ.get('SESSION', 'iBOXTV')
+SESSION = environ.get('SESSION', 'i_BOX_TV')
 API_ID = int(environ.get('API_ID', '26536761'))
 API_HASH = environ.get('API_HASH', '967fdfce95b98e750e4be45ce91e7c96')
 BOT_TOKEN = environ.get('BOT_TOKEN', "7790816235")
